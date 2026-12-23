@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orchestrate · Autonomous Multimodal Marketing Mix & Budget Agent</title>
+  <meta name="description" content="Hybrid Multimodal LLM Tool-Use Agent + Deterministic Constraint Verifier across 500 marketing decision cases, 30 campaigns, 7 SQLite databases, and image/video creative assets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="logo-mark">OA</div>
+        <div>
+          <div class="eyebrow">AI AGENT ENGINEERING PORTFOLIO · HACKERRANK ORCHESTRATE</div>
+          <h1 class="site-title">Autonomous Multimodal Marketing Mix &amp; Budget Agent</h1>
+        </div>
+      </div>
+      <div class="header-links">
+        <a id="githubLink" href="https://github.com/AnannyaMahajan/marketing-agent" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+
+    <div class="kpi-strip" id="kpiStrip">
+      <div class="kpi-pill"><span class="kpi-dot green"></span><strong>500 / 500</strong> Scored Cases Verified</div>
+      <div class="kpi-pill"><span class="kpi-dot indigo"></span><strong>37 / 37 (100%)</strong> Gold Allocation Match</div>
+      <div class="kpi-pill"><span class="kpi-dot emerald"></span><strong>0 Hard Failures</strong> Deterministic Verifier</div>
+      <div class="kpi-pill"><span class="kpi-dot amber"></span><strong>2.60 Turns</strong> · <strong>$0.0068</strong> / Case</div>
+      <div class="kpi-pill"><strong>30 Brands</strong> · <strong>7 SQLite DBs</strong> + FFmpeg Vision</div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="explorer" role="tab">
+        <span>1. Case Studio &amp; Agent Trace</span>
+        <span class="tab-badge">500 Cases</span>
+      </button>
+      <button class="nav-tab" data-tab="simulator" role="tab">
+        <span>2. What-If Budget &amp; Guardrail Simulator</span>
+        <span class="tab-badge">Interactive</span>
+      </button>
+      <button class="nav-tab" data-tab="live" role="tab">
+        <span>3. Live Gemini Agent Playground</span>
+        <span class="tab-badge">Run Live</span>
+      </button>
+      <button class="nav-tab" data-tab="architecture" role="tab">
+        <span>4. System Architecture &amp; Benchmarks</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CASE STUDIO & TRACE EXPLORER -->
+    <section id="tab-explorer" class="tab-panel active">
+      <div class="explorer-grid">
+        <aside class="case-sidebar">
+          <div class="sidebar-header">
+            <input type="search" id="caseSearch" class="search-input" placeholder="Search 500 cases (e.g. Flipkart, Telugu, case_640, video)..." />
+            <div class="filter-pills" id="filterPills">
+              <button class="chip active" data-filter="showcase">★ 24 Multimodal Deep-Dives</button>
+              <button class="chip" data-filter="all">All 500 Cases</button>
+              <button class="chip" data-filter="Multimodal Vision">Vision</button>
+              <button class="chip" data-filter="Language Fit">Language Fit</button>
+              <button class="chip" data-filter="Video Retention">Video Drop-Off</button>
+              <button class="chip" data-filter="A/B Analyzed">A/B Analyzed</button>
+              <button class="chip" data-filter="Test Proposal">Test Proposal</button>
+              <button class="chip" data-filter="Pending Attribution">Pending Cutoff</button>
+            </div>
+            <div class="case-count-label" id="caseCountLabel">Loading cases...</div>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </aside>
+
+        <div class="case-detail" id="caseDetail">
+          <div class="loading-card">Loading 500 scored campaign plans &amp; multimodal traces...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE WHAT-IF SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="sim-layout">
+        <div class="card sim-controls">
+          <div class="section-label">DETERMINISTIC VERIFIER &amp; ALLOCATOR SANDBOX</div>
+          <h2>Interactive "What-If" Budget &amp; Guardrail Simulator</h2>
+          <p class="muted">Adjust the client's remaining budget, secondary guardrail threshold, or minimum confirmed sample size on real SQLite cell snapshots (`as_of`) and watch the deterministic constraint solver (`metrics.py`) re-allocate in real time.</p>
+
+          <div class="form-group">
+            <label for="simCaseSelect">Select Showcase Campaign Decision</label>
+            <select id="simCaseSelect" class="select-input"></select>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-header">
+              <label for="simBudgetSlider">Client Remaining Budget (USD)</label>
+              <span class="mono-val" id="simBudgetVal">$120</span>
+            </div>
+            <input type="range" id="simBudgetSlider" min="20" max="1500" step="10" value="120" />
+          </div>
+
+          <div class="form-group">
+            <div class="slider-header">
+              <label for="simSecSlider" id="simSecLabel">Secondary Guardrail Limit (%)</label>
+              <span class="mono-val" id="simSecVal">10.0%</span>
+            </div>
+            <input type="range" id="simSecSlider" min="0" max="40" step="0.5" value="10" />
+          </div>
+
+          <div class="form-group">
+            <div class="slider-header">
+              <label for="simMinOutcomes">Min Confirmed Outcomes Required</label>
+              <span class="mono-val" id="simMinOutcomesVal">1</span>
+            </div>
+            <input type="range" id="simMinOutcomes" min="0" max="80" step="1" value="1" />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="simAllowPending" />
+            <span>Unsafe Mode: Fund cells with <code>pending</code> unsettled attribution reports (demonstrates why strict <code>as_of</code> verification holds back budget)</span>
+          </label>
+
+          <button id="simResetBtn" class="btn btn-secondary full-width">Reset to Original Request Parameters</button>
+        </div>
+
+        <div class="sim-results" id="simResults"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE GEMINI AGENT PLAYGROUND -->
+    <section id="tab-live" class="tab-panel">
+      <div class="live-layout">
+        <div class="card">
+          <div class="section-label">LIVE LLM + DETERMINISTIC VERIFIER EXECUTION</div>
+          <h2>Run the Campaign Agent Live in Your Browser</h2>
+          <p class="muted">Test how the hybrid architecture behaves on any showcase case. You can either <strong>replay the recorded multi-turn scored trace</strong> with zero setup, or optionally enter a <strong>Google Gemini API Key</strong> (kept strictly in browser memory and sent directly to <code>generativelanguage.googleapis.com</code>) to run a custom natural-language prompt against the case's SQLite evidence snapshot and pass the output through the deterministic verifier.</p>
+
+          <div class="live-form-grid">
+            <div class="form-group">
+              <label for="liveCaseSelect">Campaign Case Context (SQLite Evidence Snapshot)</label>
+              <select id="liveCaseSelect" class="select-input"></select>
+            </div>
+            <div class="form-group">
+              <label for="liveApiKey">Optional Gemini API Key (in-memory only, never stored)</label>
+              <input type="password" id="liveApiKey" class="text-input" placeholder="Leave blank to replay recorded multi-turn trace, or paste AIza... / key" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="livePromptInput">Client Marketing Question &amp; Constraints (Editable)</label>
+            <textarea id="livePromptInput" class="textarea-input" rows="3"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button id="runRecordedBtn" class="btn btn-primary">▶ Replay Recorded Multi-Turn Agent Trace</button>
+            <button id="runLiveGeminiBtn" class="btn btn-accent">⚡ Run Live Gemini + Deterministic Verifier</button>
+          </div>
+        </div>
+
+        <div id="liveConsole" class="card live-console">
+          <div class="console-header">
+            <span class="mono">agent_execution_stream.jsonl</span>
+            <span id="liveStatusBadge" class="badge badge-neutral">Ready</span>
+          </div>
+          <div id="liveStreamOutput" class="console-body">
+            <div class="muted">Select a case above and click either <strong>Replay Recorded Multi-Turn Agent Trace</strong> or <strong>Run Live Gemini + Deterministic Verifier</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHITECTURE & BENCHMARKS -->
+    <section id="tab-architecture" class="tab-panel">
+      <div id="archContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Built by <strong>Anannya Mahajan</strong> · Autonomous Multimodal LLM Agent + Deterministic Constraint Verifier · 500 Scored Campaign Cases</div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
